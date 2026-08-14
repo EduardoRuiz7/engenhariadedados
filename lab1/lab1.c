@@ -57,7 +57,6 @@ void inserir(LDDE *lista, int valor) {
     lista->qtde++;
 }
 
-
 void imprimir_crescente(LDDE *lista){
 	Celula *atual = lista->primeiro;
 	while(atual != NULL){
@@ -94,17 +93,15 @@ void remover(LDDE *lista, int valor) {
     Celula *celula = buscar(lista, valor);
     
     if (celula == NULL) {
-        return; // valor não encontrado
+        return; 
     }
     
-    // Se é o primeiro nó
     if (celula->anterior == NULL) {
         lista->primeiro = celula->proximo;
     } else {
         celula->anterior->proximo = celula->proximo;
     }
     
-    // Se não é o último nó
     if (celula->proximo != NULL) {
         celula->proximo->anterior = celula->anterior;
     }
@@ -112,7 +109,6 @@ void remover(LDDE *lista, int valor) {
     free(celula);
     lista->qtde--;
 }
-
 
 int main(void) {
   LDDE *lista = inicializa_lista();
